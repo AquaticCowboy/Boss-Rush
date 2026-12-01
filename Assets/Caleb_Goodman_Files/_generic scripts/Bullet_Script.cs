@@ -23,7 +23,13 @@ namespace CalebGoodman
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other.tag == "Player") Destroy(gameObject);
+            Debug.Log(other.name);
+            if (other.tag == "Player") DestroyBullet();
+        }
+
+        public void DestroyBullet()
+        {
+            Destroy(gameObject);
         }
     }
 }

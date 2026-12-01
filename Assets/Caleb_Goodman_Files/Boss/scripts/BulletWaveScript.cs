@@ -5,7 +5,7 @@ using System.Collections;
 
 
 namespace CalebGoodman {
-    public class Boss_Action_Script : MonoBehaviour
+    public class BossBulletWaveScript : MonoBehaviour
     {
         [Header("Bullet Spawn Properties")]
         [SerializeField] GameObject[] bulletTypeList;
@@ -17,18 +17,24 @@ namespace CalebGoodman {
         public float spreadShotAngle = 360f;
         public int spreadshotBulletNum = 6;
         public float fireRate = .5f;
-        float spreadShotTimer = 0;
 
+        [Header("Wave Modifiers")]
+        public float rotationDegreesPerSecond = 20f;
+        public float waveDirectionReverseInterval = 0.5f;
 
         [Header("Booleans")]
-        bool isAgressive = true;
+        public bool canShoot = false;
+        public bool rotate = false;
 
         private void Start()
         {
             StartCoroutine(SpawnBulletWave());
         }
 
-
+        private void Update()
+        {
+            RotateWave();
+        }
         void BulletWave()
         {
             float _angleStep = -spreadShotAngle / (spreadshotBulletNum - 1);
@@ -53,12 +59,33 @@ namespace CalebGoodman {
             
         }
 
+        void RotateWave()
+        {
+            if (rotate)
+            {
+                transform.Rotate(0, rotationDegreesPerSecond * Time.deltaTime, 0);
+            }
+        }
+
+        [ContextMenu("StaggerMode")]
+        public void BeginStaggerMode()
+        {
+            StartCoroutine(StaggerWaveMode());
+        }
+
         IEnumerator SpawnBulletWave()
         {
             yield return new WaitForSeconds(fireRate);
-            if (isAgressive) BulletWave();
+            if (canShoot) BulletWave();
 
             StartCoroutine(SpawnBulletWave());
+        }
+        
+        IEnumerator StaggerWaveMode()
+        {
+            yield return new WaitForSeconds(waveDirectionReverseInterval);
+            rotationDegreesPerSecond *= -1;
+            StartCoroutine(StaggerWaveMode());
         }
     }
 }
