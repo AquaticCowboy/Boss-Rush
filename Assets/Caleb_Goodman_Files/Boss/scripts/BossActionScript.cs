@@ -17,7 +17,7 @@ namespace CalebGoodman
         [SerializeField] GameObject Golem;
 
         [Header("StateMachine and Logic")]
-        [SerializeField] phases currentPhase = phases.phase1;
+        [SerializeField] public phases currentPhase = phases.phase1;
         [SerializeField] float actionTimer = 1f;
         float runningActionTime = 0;
         [SerializeField]float phase3ActionSpeedModifier = 2f;

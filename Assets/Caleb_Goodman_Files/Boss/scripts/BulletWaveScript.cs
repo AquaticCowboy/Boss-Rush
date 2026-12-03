@@ -7,6 +7,7 @@ using System.Collections;
 namespace CalebGoodman {
     public class BossBulletWaveScript : MonoBehaviour
     {
+        [SerializeField] BossActionScript BAS;
         [Header("Bullet Spawn Properties")]
         [SerializeField] GameObject[] bulletTypeList;
         public int bulletID = 0;
@@ -61,7 +62,7 @@ namespace CalebGoodman {
 
         void RotateWave()
         {
-            if (rotate)
+            if (BAS.currentPhase != phases.phase1)
             {
                 transform.Rotate(0, rotationDegreesPerSecond * Time.deltaTime, 0);
             }

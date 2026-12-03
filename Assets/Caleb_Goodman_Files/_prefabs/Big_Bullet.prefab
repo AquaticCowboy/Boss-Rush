@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36d91920f1168024cad6f2f46528b94c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damager
-  damageAmount: 5
+  damageAmount: 2
   knockbackForce: 10
   hitEffectPrefab: {fileID: 0}
   hitSounds: {fileID: 0}
