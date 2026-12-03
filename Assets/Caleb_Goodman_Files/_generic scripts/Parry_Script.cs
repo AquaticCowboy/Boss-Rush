@@ -1,15 +1,17 @@
 using Unity.VisualScripting;
 using UnityEngine;
-
-public class Parry_Script : MonoBehaviour
+namespace CalebGoodman
 {
-    [SerializeField] GameObject ParentBullet;
-
-    private void OnTriggerEnter(Collider other)
+    public class Parry_Script : MonoBehaviour
     {
-        if(other.gameObject.layer == LayerMask.NameToLayer("PlayerDamage"))
+        [SerializeField] GameObject ParentBullet;
+
+        private void OnTriggerEnter(Collider other)
         {
-            Destroy(ParentBullet);
+            if (other.gameObject.layer == LayerMask.NameToLayer("PlayerDamage"))
+            {
+                Destroy(ParentBullet);
+            }
         }
     }
 }

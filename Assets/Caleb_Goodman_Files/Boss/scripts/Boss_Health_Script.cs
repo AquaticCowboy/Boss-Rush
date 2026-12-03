@@ -6,8 +6,10 @@ namespace CalebGoodman
 {
     public class Boss_Health_Script : MonoBehaviour
     {
+        [SerializeField] UnityEvent BossDeath;
         [SerializeField]UnityEvent StartStagger;
         [SerializeField] BossActionScript BAS;
+        
 
         [Header("Health Trackers")]
         public int phase1Health = 1;
@@ -121,7 +123,7 @@ namespace CalebGoodman
 
         void Die()
         {
-            Debug.Log("Boss Death");
+            BossDeath.Invoke();
         }
     }
 

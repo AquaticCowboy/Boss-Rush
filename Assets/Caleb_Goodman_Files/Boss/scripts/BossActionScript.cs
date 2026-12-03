@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 namespace CalebGoodman
@@ -15,6 +16,7 @@ namespace CalebGoodman
         [SerializeField] GameObject BigBullet;
         [SerializeField] GameObject WaveAttack;
         [SerializeField] GameObject Golem;
+        [SerializeField] Transform[] golemSpawns;
 
         [Header("StateMachine and Logic")]
         [SerializeField] public phases currentPhase = phases.phase1;
@@ -87,7 +89,9 @@ namespace CalebGoodman
 
         private void SpawnGolem()
         {
-            Debug.Log("Create Golem");
+            int spawnSelect = Random.Range(0, golemSpawns.Count());
+            GameObject newGolem = Instantiate(Golem, golemSpawns[spawnSelect].position, Quaternion.identity);
+            newGolem.transform.LookAt(_player.transform.position);
         }
     }
 }
