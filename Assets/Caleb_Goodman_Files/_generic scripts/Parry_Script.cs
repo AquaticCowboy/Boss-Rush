@@ -1,16 +1,15 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Parry_Script : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] GameObject ParentBullet;
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter(Collider other)
     {
-        
+        if(other.gameObject.layer == LayerMask.NameToLayer("PlayerDamage"))
+        {
+            Destroy(ParentBullet);
+        }
     }
 }

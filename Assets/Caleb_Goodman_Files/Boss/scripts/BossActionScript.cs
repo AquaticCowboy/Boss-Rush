@@ -29,6 +29,7 @@ namespace CalebGoodman
 
         [Header("Transform References")]
         [SerializeField] Transform bulletSpawnRef;
+        [SerializeField] Transform waveSpawnRef;
 
         private void Awake()
         {
@@ -80,7 +81,8 @@ namespace CalebGoodman
 
         private void CreateWave()
         {
-            Debug.Log("Make Wave");
+            GameObject newWave = Instantiate(WaveAttack, waveSpawnRef.position, Quaternion.identity);
+            newWave.transform.LookAt(_player.transform.position);
         }
 
         private void SpawnGolem()

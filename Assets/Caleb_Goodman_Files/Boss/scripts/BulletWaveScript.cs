@@ -36,6 +36,7 @@ namespace CalebGoodman {
         {
             RotateWave();
         }
+        
         void BulletWave()
         {
             float _angleStep = -spreadShotAngle / (spreadshotBulletNum - 1);

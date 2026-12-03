@@ -786,15 +786,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossActionScript
   BigBullet: {fileID: 5003132010409623776, guid: eec9c4d7111312641aa75189bd1ea878, type: 3}
-  WaveAttack: {fileID: 0}
+  WaveAttack: {fileID: 3036690142594984752, guid: b737a75dc139b184d95b9d31fa41388b, type: 3}
   Golem: {fileID: 0}
-  currentPhase: 0
+  currentPhase: 1
   actionTimer: 5
   phase3ActionSpeedModifier: 2
   bigBulletChance: 45
   waveChance: 20
   golemChance: 20
   bulletSpawnRef: {fileID: 1403026230}
+  waveSpawnRef: {fileID: 1749741988}
 --- !u!114 &544976854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2545,6 +2546,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1747053144}
   m_CullTransparentMesh: 1
+--- !u!1 &1749741987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1749741988}
+  m_Layer: 7
+  m_Name: WaveSpawnRef
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1749741988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749741987}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.144, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1550174537}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1770938445
 GameObject:
   m_ObjectHideFlags: 0
@@ -3107,6 +3139,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2a8328cf0c6c30547bc8a17e7de9552c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1403026230}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2a8328cf0c6c30547bc8a17e7de9552c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1749741988}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a8328cf0c6c30547bc8a17e7de9552c, type: 3}
 --- !u!1 &1888218173
